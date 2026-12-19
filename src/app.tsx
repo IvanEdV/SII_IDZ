@@ -13,7 +13,7 @@ function Chart({m}:{m:Model}){
  return <section><h2>Потери по эпохам · 80 эпох</h2><p><b>Обучение</b>　<span>Валидация</span>　 Лучшая эпоха {m.epoch}</p>
  <svg viewBox="0 0 540 190">{[low,(low+high)/2,high].map(v=><g key={v}><text x="0" y={y(v)+4}>{fmt(v,3)}</text><path d={'M52 '+y(v)+'h480'} stroke="#dce4ec"/></g>)}
  <path d={'M'+(52+6*(m.epoch-1))+' 20v140'} stroke="#8495ae" strokeDasharray="4"/>
- {[0,1].map(j=><polyline key={j} stroke={j?'#d37533':'#1267bb'} strokeWidth="2" fill="none" points={m.curve.map((v,i)=>[52+i*6,y(v[j])].join(',')).join(' ')}/>)}
+ {[0,1].map(j=><polyline key={j} stroke={j?'#c0561b':'#773663'} strokeWidth="2" fill="none" points={m.curve.map((v,i)=>[52+i*6,y(v[j])].join(',')).join(' ')}/>)}
  {[1,20,40,60,80].map(i=><text key={i} x={48+(i-1)*6} y="182">{i}</text>)}</svg></section>
 }
 function App(){
@@ -142,7 +142,7 @@ function App(){
  <h2>Сравнение по длине истории</h2><p>Для каждого периода взята лучшая по валидации структура.</p>
  {DB.groups.slice(1,n+1).map((g,j)=>{
  const best=g.models[g.winner],p=predict(history,best)
- return <div key={j} className="line compare"><div>{rangeLabel(j+1)} · MLP-{g.winner+1}<small>Порог {pct(best.threshold)}</small></div><b style={{color:p.flag?'#ffbd83':'#69d5cc'}}>{pct(p.score)}<small>{p.flag?'Повышенный':'Ниже порога'}</small></b></div>})}
+ return <div key={j} className="line compare"><div>{rangeLabel(j+1)} · MLP-{g.winner+1}<small>Порог {pct(best.threshold)}</small></div><b style={{color:p.flag?'#ffae99':'#ffce70'}}>{pct(p.score)}<small>{p.flag?'Повышенный':'Ниже порога'}</small></b></div>})}
  <p>Все оценки относятся к концу периода «Год 1». Меняется только длина истории.</p></>:<p aria-live="polite">{error||(review?'Сверьте суммы из отчётов и нажмите «Рассчитать финансовые показатели».':'Заполните таблицу или выберите пример и нажмите «Рассчитать финансовые показатели».')}</p>}</section></div>
  {!review&&result&&<section><h2>Расчётные коэффициенты</h2><table><thead><tr><th>Коэффициент</th>{history.slice(0,n).map((r,j)=><th key={j}>{period(j)}</th>)}</tr></thead><tbody>{names.map((s,i)=><tr key={s}><td>{s}</td>{history.slice(0,n).map((r,j)=><td key={j}>{result.raw[j*12+i]===null?'Медиана':fmt(result.raw[j*12+i],3)}</td>)}</tr>)}</tbody></table></section>}</>
  :tab===1?<section><div className="line">{file(true)}<button onClick={()=>download(['company_id,year,'+fields.join(','),...demo.flatMap(d=>d.values.map((v,i)=>[d.id,i+1,...v].join(',')))].join('\n'),'example.csv')}>Скачать образец</button>
