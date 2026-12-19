@@ -1,0 +1,5 @@
+slide('Второй скрытый слой усилил переобучение','У MLP-3 в запуске с медианным F1 минимум потерь на валидации пришёлся на 13-ю эпоху. К 80-й эпохе потери выросли с 0,232 до 0,247.')
+const curve=JSON.parse(await fs.readFile('results/experiment.json','utf8')).models[2].curve
+const ids=[5,10,15,20,25,30,35,40,45,50,55,60,65,70,75,80]
+const chart=s.charts.add('line',{position:{left:62,top:210,width:1140,height:385},categories:ids.map(String),series:['Обучение','Валидация'].map((name,i)=>({name,values:ids.map(k=>+curve[k-1][i].toFixed(5)),line:{fill:i?'#C86523':'#08786D',width:4,style:'solid'}})),hasLegend:true,legend:{position:'top',textStyle:{typeface:'Arial',fontSize:20}},yAxis:{min:0.19,max:0.25,majorUnit:0.01,numberFormatCode:'0.00',textStyle:{typeface:'Arial',fontSize:18}},xAxis:{textStyle:{typeface:'Arial',fontSize:18}}})
+text('По горизонтали показан номер эпохи, по вертикали — бинарная кросс-энтропия.',62,610,1150,62,17,false,ink)

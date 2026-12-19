@@ -1,0 +1,27 @@
+def eq(p,t,num):
+ fmt(p,'\t'+t+'\t('+str(num)+')',14,0,3,False,1.15,3)
+ tab(p,82.5,Tab.CENTER);tab(p,164,Tab.RIGHT)
+def add(p,t,indent=0):
+ q=p.insert_paragraph_before()
+ fmt(q,t,14,3,0,False,1.3,0,indent)
+ return q
+p=a[53]
+add(p,'Скрытый слой сети вычисляет вектор признаков по формуле (1).',1.25)
+eq(p.insert_paragraph_before(),'h = ReLU(xW + b),',1)
+add(p,'где x — вектор входных значений,\n       W — матрица весов,\n       b — вектор смещений,\n       ReLU(u) = max(0, u) — функция активации.')
+fmt(p,'Сигмоида на выходе даёт оценку p = 1 / (1 + exp(−z)). При достижении порога программа выдаёт предупреждение. Число параметров сетей приведено в таблице 4.',14,3,0,False,1.5,0,1.25)
+p=a[58]
+add(p,'Потери вычисляют по формуле бинарной кросс-энтропии (2).',1.25)
+eq(p.insert_paragraph_before(),'L = −y ln(p) − (1 − y) ln(1 − p),',2)
+add(p,'где y — фактический класс,\n       p — выход сети.')
+fmt(p,'Градиенты рассчитывают методом обратного распространения ошибки. Для обновления весов используют Adam [4] с шагом 0,002, коэффициентами 0,9 и 0,999, добавкой 10⁻⁸ и размером группы до 64 примеров.',14,3,0,False,1.5,0,1.25)
+a[62].runs[-1].text=' F1 вычисляют по формуле (3).'
+eq(a[63],'F1 = 2TP / (2TP + FP + FN).',3)
+for p in a[23:102]:
+ for r in p.runs:
+  r.text=re.sub(r'(таблиц[аеуы]|формуле) (\d+|\()',r'\1 \2',r.text)
+for i in range(111,len(a),2):
+ import textwrap
+ src=Path(a[i-1].text.split()[-1])
+ t='\n'.join(x for l in src.read_text().splitlines() for x in (textwrap.wrap(l,83,replace_whitespace=False,drop_whitespace=False,subsequent_indent='  ') or ['']))
+ a[i].runs[0].text=t

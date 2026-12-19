@@ -1,0 +1,9 @@
+BeyondMeat 2024   https://www.sec.gov/Archives/edgar/data/1655210/000165521025000020/ex991pressrelease-q4andful.htm
+BeyondMeat 2023   https://www.sec.gov/Archives/edgar/data/1655210/000165521024000017/ex991pressrelease-q4andful.htm
+BeyondMeat 2022   https://www.sec.gov/Archives/edgar/data/1655210/000165521024000017/ex991pressrelease-q4andful.htm
+Microsoft 2025   https://www.microsoft.com/investor/reports/ar25/index.html
+Microsoft 2024   https://www.microsoft.com/investor/reports/ar24/index.html
+Microsoft 2023   https://www.microsoft.com/investor/reports/ar23/index.html
+Intel 2025   https://www.sec.gov/Archives/edgar/data/50863/000005086326000011/intc-20251227.htm
+Intel 2024   https://www.sec.gov/Archives/edgar/data/50863/000005086325000009/intc-20241228.htm
+Intel 2023   https://www.sec.gov/Archives/edgar/data/50863/000005086324000010/intc-20231230.htm
